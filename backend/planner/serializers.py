@@ -2,7 +2,7 @@ from planner.validators import validate_date_not_past
 from rest_framework import serializers
 from rest_framework.validators import UniqueTogetherValidator
 
-from .models import DaysOff, Duty, DutyAssignment, Staff
+from .models import DaysOff, Duty, DutyAssignment, PlannerSettings, Staff
 
 
 class StaffSerializer(serializers.ModelSerializer):
@@ -116,3 +116,18 @@ class DutyIdsSerializer(serializers.ModelSerializer):
     class Meta:
         model = Duty
         fields = ("id", "duty_ids")
+
+
+class PlannerSettingsSerializer(serializers.ModelSerializer):
+    duty_weekdays = serializers.ListField(
+        child=serializers.IntegerField(min_value=1, max_value=7),
+        allow_empty=False,
+        help_text="ISO weekdays: 1 = Monday ... 7 = Sunday",
+    )
+
+    class Meta:
+        model = PlannerSettings
+        fields = ("duty_weekdays",)
+
+    def validate_duty_weekdays(self, value: list[int]) -> list[int]:
+        return sorted(set(value))

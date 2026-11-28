@@ -59,3 +59,26 @@ class DutyAssignment(models.Model):
         constraints = [
             models.UniqueConstraint(fields=["user", "duty"], name="unique_user_duty")
         ]
+
+
+def default_duty_weekdays() -> list[int]:
+    return [3, 5]  # ISO weekdays: Wednesday, Friday
+
+
+class PlannerSettings(models.Model):
+    """Team-wide planner settings. A single row (pk=1), see ``load``."""
+
+    # ISO weekdays (1 = Monday ... 7 = Sunday) offered as the default duty days
+    # by the schedule date picker.
+    duty_weekdays = models.JSONField(default=default_duty_weekdays)
+
+    class Meta:
+        verbose_name_plural = "planner settings"
+
+    @classmethod
+    def load(cls) -> "PlannerSettings":
+        obj, _ = cls.objects.get_or_create(pk=1)
+        return obj
+
+    def __str__(self):
+        return f"Planner settings (duty weekdays: {self.duty_weekdays})"

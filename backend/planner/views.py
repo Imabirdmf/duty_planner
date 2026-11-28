@@ -11,6 +11,7 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from .models import PlannerSettings
 from .serializers import (
     DatesQuerySerializer,
     DaysOffBulkSerializer,
@@ -20,6 +21,7 @@ from .serializers import (
     DutyAssignmentSerializer,
     DutyIdsSerializer,
     DutyWithAssignmentsSerializer,
+    PlannerSettingsSerializer,
     StaffDutyStatsSerializer,
     StaffSerializer,
 )
@@ -235,3 +237,23 @@ def jira_sync_message(result: JiraSyncResult) -> str | None:
     if not result["failed"]:
         return "Everything is already synced with Jira"
     return None
+
+
+class PlannerSettingsView(APIView):
+    """Team-wide planner settings: anyone can read, signed-in users can change."""
+
+    def get_permissions(self):
+        if self.request.method == "GET":
+            return [AllowAny()]
+        return [IsAuthenticated()]
+
+    def get(self, request):
+        return Response(PlannerSettingsSerializer(PlannerSettings.load()).data)
+
+    def put(self, request):
+        serializer = PlannerSettingsSerializer(
+            PlannerSettings.load(), data=request.data
+        )
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data)

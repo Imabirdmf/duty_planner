@@ -672,12 +672,14 @@ const App = () => {
   useEffect(() => { fetchTimetable();}, [currentMonth]);
 
   // Когда меняются selectedDutyDays — синхронизируем currentMonth
+  // Only reacts to selection changes, so the month switcher can still be used
+  // to look at other months while dates are selected.
   useEffect(() => {
     if (selectedDutyDays.length > 0) {
       const month = selectedDutyDays[0].slice(0, 7);
-      if (month !== currentMonth) setCurrentMonth(month);
+      setCurrentMonth((cur) => (cur === month ? cur : month));
     }
-  }, [selectedDutyDays, currentMonth]);
+  }, [selectedDutyDays]);
 
   const handleAssignmentChange = async (date, oldId, newId) => {
     const { startDate, endDate } = getMonthRange(currentMonth);
@@ -807,13 +809,17 @@ const App = () => {
     setWarnings([]);
     setHighlightedDates(new Set());
     setSelectedDutyDays([]);
+    const generatedMonth = selectedDutyDays[0]?.slice(0, 7) ?? currentMonth;
     try {
       const res = await api.post("/duties/generate/", {
         month: currentMonth,
         people_per_day: Number.parseInt(shiftSize, 10),
         dates: selectedDutyDays,
       });
-      await fetchTimetable();
+      // Show the generated month even if another one was being viewed;
+      // switching month refetches the timetable on its own.
+      if (generatedMonth !== currentMonth) setCurrentMonth(generatedMonth);
+      else await fetchTimetable();
       setAnalyticsRefresh(prev => prev + 1);
       const errors = res.data?.errors || {};
       const warningMessages = [];
@@ -864,7 +870,9 @@ const App = () => {
         return () => document.removeEventListener("mousedown", clickOut);
       }, []);
 
-  const displayDates = Array.from(new Set([...Object.keys(timetable), ...selectedDutyDays])).sort(
+  const displayDates = Array.from(
+    new Set([...Object.keys(timetable), ...selectedDutyDays.filter((d) => d.startsWith(currentMonth))]),
+  ).sort(
     (a, b) => new Date(a) - new Date(b)
   );
 
@@ -1155,42 +1163,44 @@ const App = () => {
         </div>
         {/* ② Schedule — full width */}
         <div className="bg-white rounded-3xl shadow-sm border border-slate-100 p-6 overflow-visible">
-          {/* Block title */}
-          <div className="flex items-center gap-2 font-bold text-slate-700 mb-4">
-            <ClipboardList size={18} className="text-blue-600" />
-            <span>
-              Schedule
-              <span className="text-blue-600 ml-1">for {currentMonthLabel}</span>
-            </span>
+          {/* Block title + month switcher (for everyone, like the Staff card) */}
+          <div className="flex items-center justify-between gap-4 mb-4">
+            <div className="flex items-center gap-2 font-bold text-slate-700">
+              <ClipboardList size={18} className="text-blue-600" />
+              <span>
+                Schedule
+                <span className="text-blue-600 ml-1">for {currentMonthLabel}</span>
+              </span>
+            </div>
+            <div className="flex items-center gap-1 bg-slate-50 p-1 rounded-xl border border-slate-100 w-fit">
+                <button
+                  aria-label="Previous month"
+                  onClick={() => setCurrentMonth(m => {
+                    const [year, month] = m.split("-").map(Number);
+                    const d = new Date(year, month - 2, 1);
+                    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+                  })}
+                  className="p-1.5 hover:bg-white rounded-lg text-slate-400 hover:text-blue-600 transition-all cursor-pointer"
+                >
+                  <ChevronLeft size={16} />
+                </button>
+                <div className="w-[140px] text-center text-[11px] font-black uppercase text-slate-600 tracking-tight">
+                  {currentMonthLabel}
+                </div>
+                <button
+                  aria-label="Next month"
+                  onClick={() => setCurrentMonth(m => {
+                    const [year, month] = m.split("-").map(Number);
+                    const d = new Date(year, month, 1);
+                    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+                  })}
+                  className="p-1.5 hover:bg-white rounded-lg text-slate-400 hover:text-blue-600 transition-all cursor-pointer"
+                >
+                  <ChevronRight size={16} />
+                </button>
+              </div>
           </div>
 
-          {!isAuthenticated && (
-            <div className="flex items-center gap-1 bg-slate-50 p-1 rounded-xl border border-slate-100 w-fit mt-6">
-              <button
-                onClick={() => setCurrentMonth(m => {
-                  const [year, month] = m.split("-").map(Number);
-                  const d = new Date(year, month - 2, 1);
-                  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-                })}
-                className="p-1.5 hover:bg-white rounded-lg text-slate-400 hover:text-blue-600 transition-all cursor-pointer"
-              >
-                <ChevronLeft size={16} />
-              </button>
-              <div className="w-[140px] text-center text-[11px] font-black uppercase text-slate-600 tracking-tight">
-                {currentMonthLabel}
-              </div>
-              <button
-                onClick={() => setCurrentMonth(m => {
-                  const [year, month] = m.split("-").map(Number);
-                  const d = new Date(year, month, 1);
-                  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-                })}
-                className="p-1.5 hover:bg-white rounded-lg text-slate-400 hover:text-blue-600 transition-all cursor-pointer"
-              >
-                <ChevronRight size={16} />
-              </button>
-            </div>
-          )}
 
           {/* Controls row - only for authenticated users*/}
           {isAuthenticated && (
@@ -1205,8 +1215,7 @@ const App = () => {
                     selectedDates={selectedDutyDays}
                     onChange={setSelectedDutyDays}
                     currentMonth={currentMonth}
-                    onMonthChange={(ym) => { if (ym) setCurrentMonth(ym); }}
-                    existingDates={Object.keys(timetable)}
+                    api={api}
                   />
                 </div>
 
@@ -1249,7 +1258,7 @@ const App = () => {
           {/* Schedule grid */}
           {displayDates.length === 0 ? (
             <div className="py-16 text-center text-slate-300 font-bold text-sm">
-              {isAuthenticated ? "Select a period above to see the schedule" : "No schedule for this period"}
+              {`No duties in ${currentMonthLabel}`}
             </div>
           ) : (
             <div className="relative">

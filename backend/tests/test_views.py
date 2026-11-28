@@ -590,3 +590,40 @@ class TestViewSetIntegration:
                 "/api/duties/assign/", modify_data, query_params=params, format="json"
             )
             assert response.status_code == status.HTTP_200_OK
+
+
+@pytest.mark.django_db
+class TestPlannerSettingsView:
+    URL = "/api/settings/"
+
+    def test_default_is_wednesday_and_friday(self, api_client):
+        response = api_client.get(self.URL)
+
+        assert response.status_code == status.HTTP_200_OK
+        assert response.data == {"duty_weekdays": [3, 5]}
+
+    def test_update_requires_authentication(self, api_client):
+        response = api_client.put(self.URL, {"duty_weekdays": [1]}, format="json")
+
+        assert response.status_code in (
+            status.HTTP_401_UNAUTHORIZED,
+            status.HTTP_403_FORBIDDEN,
+        )
+
+    def test_update_is_shared_and_normalized(self, authenticated_client, api_client):
+        response = authenticated_client.put(
+            self.URL, {"duty_weekdays": [5, 2, 2]}, format="json"
+        )
+
+        assert response.status_code == status.HTTP_200_OK
+        assert response.data == {"duty_weekdays": [2, 5]}
+        # Team-wide: visible to everyone, not just the user who changed it
+        assert api_client.get(self.URL).data == {"duty_weekdays": [2, 5]}
+
+    @pytest.mark.parametrize("weekdays", [[], [0], [8], ["x"]])
+    def test_update_rejects_invalid_weekdays(self, authenticated_client, weekdays):
+        response = authenticated_client.put(
+            self.URL, {"duty_weekdays": weekdays}, format="json"
+        )
+
+        assert response.status_code == status.HTTP_400_BAD_REQUEST
