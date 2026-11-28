@@ -327,7 +327,8 @@ export function DaysOffPicker({ userId, onSuccess, api, onError, existingDates =
         type="button"
         onClick={() => setIsOpen((v) => !v)}
         className={[
-          "p-1.5 border rounded-lg transition-all",
+          // 24px tall, same as the name line and counter badges in the row
+          "h-6 w-6 flex items-center justify-center border rounded-lg transition-all",
           isOpen
             ? "bg-blue-600 text-white border-blue-600 shadow-lg"
             : hasSelection

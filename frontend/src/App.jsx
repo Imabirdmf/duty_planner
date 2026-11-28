@@ -1105,14 +1105,10 @@ const App = () => {
                 {users.map((u) => (
                   <tr key={u.id} className="group">
                     <td className="px-6 py-3 whitespace-nowrap whitespace-nowrap bg-slate-50/30 group-hover:bg-slate-50 rounded-l-2xl transition-colors">
-                      {/* Badges pinned to the right edge and centered on the whole
-                          row (name + email), like the days-off chips next to them */}
+                      {/* Badges sit on the name line, pinned to the right edge */}
                       <div className="flex items-center justify-between gap-3">
-                        <div className="min-w-0">
-                          <div className="font-bold text-slate-800 text-sm truncate">
-                            {u.full_name || u.name}
-                          </div>
-                          <div className="text-[11px] text-slate-400 truncate mt-0.5">{u.email}</div>
+                        <div className="font-bold text-slate-800 text-sm truncate">
+                          {u.full_name || u.name}
                         </div>
                         <DutyCountBadges
                           counts={countsForUser(u.id)}
@@ -1120,9 +1116,12 @@ const App = () => {
                           analyticsMonths={analyticsMonths}
                         />
                       </div>
+                      <div className="text-[11px] text-slate-400 truncate mt-0.5">{u.email}</div>
                     </td>
-                    <td className="px-3 py-3 bg-slate-50/30 group-hover:bg-slate-50 rounded-r-2xl transition-colors overflow-visible">
-                      <div className="flex flex-wrap gap-1.5 items-center">
+                    {/* Top-aligned: the first row of chips sits on the name line,
+                        level with the counter badges (both rows are h-6 tall) */}
+                    <td className="px-3 py-3 align-top bg-slate-50/30 group-hover:bg-slate-50 rounded-r-2xl transition-colors overflow-visible">
+                      <div className="flex flex-wrap gap-1.5 items-center min-h-6">
                         {vacations
                           .filter((v) => v.user === u.id)
                           .map((v) => (
