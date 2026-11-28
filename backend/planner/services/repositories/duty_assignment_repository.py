@@ -56,9 +56,13 @@ class DutyAssignmentRepository(BaseRepository[DutyAssignment]):
         return [a.user for a in assignments]
 
     def get_duty_stats(self, start_date: datetime.date, end_date: datetime.date):
+        # Only active staff: the frontend resolves names from /users/, which
+        # lists active staff only, so inactive ones showed up as "#<id>".
         return (
             DutyAssignment.objects.filter(
-                duty__date__gte=start_date, duty__date__lte=end_date
+                duty__date__gte=start_date,
+                duty__date__lte=end_date,
+                user__is_active=True,
             )
             .annotate(month=TruncMonth("duty__date"))
             .values("user_id", "user__email", "month")

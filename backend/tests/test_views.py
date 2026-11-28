@@ -148,6 +148,25 @@ class TestStaffViewSet:
         assert response.status_code == status.HTTP_200_OK
         assert isinstance(response.data, list)
 
+    def test_stats_excludes_inactive_staff(self, api_client, staff_users, duty_days):
+        """Inactive staff are hidden from Analytics, like from the staff list"""
+        active, inactive = staff_users[0], staff_users[1]
+        inactive.is_active = False
+        inactive.save()
+        DutyAssignment.objects.create(user=active, duty=duty_days[0])
+        DutyAssignment.objects.create(user=inactive, duty=duty_days[2])
+
+        response = api_client.get(
+            "/api/users/stats/",
+            {
+                "start_date": duty_days[0].date.isoformat(),
+                "end_date": duty_days[-1].date.isoformat(),
+            },
+        )
+
+        assert response.status_code == status.HTTP_200_OK
+        assert [row["user"] for row in response.data] == [active.id]
+
     def test_stats_action_missing_params(self, api_client):
         """Test stats action without required date parameters"""
         response = api_client.get("/api/users/stats/")
