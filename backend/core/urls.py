@@ -27,6 +27,7 @@ from planner.views import (
     DaysOffViewSet,
     DutyAssignmentViewSet,
     JiraSyncView,
+    PlannerSettingsView,
     StaffViewSet,
 )
 from rest_framework.routers import DefaultRouter
@@ -45,4 +46,5 @@ urlpatterns = [
     path("api/auth/google/", GoogleLoginView.as_view()),
     path("api/auth/google/callback/", GoogleCallbackView.as_view()),
     path("api/jira/sync/", JiraSyncView.as_view()),
+    path("api/settings/", PlannerSettingsView.as_view()),
 ]
