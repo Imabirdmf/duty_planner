@@ -285,19 +285,20 @@ const monthColor = (yearMonth, analyticsMonths) => {
 const DutyCountBadges = ({ counts, month, analyticsMonths }) => {
   if (!counts) return null;
   const monthLabel = new Date(`${month}-01`).toLocaleDateString("en-US", { month: "long", year: "numeric" });
-  const badge = "min-w-6 h-6 px-1.5 rounded-full flex items-center justify-center text-[10px] font-black text-white flex-shrink-0";
+  const badge = "min-w-6 h-6 px-2 rounded-lg flex items-center justify-center text-[10px] font-black flex-shrink-0";
   return (
     <div className="flex items-center gap-1">
       {counts.month !== null && (
         <span
-          className={badge}
+          className={`${badge} text-white`}
           style={{ backgroundColor: monthColor(month, analyticsMonths) }}
           title={`Duties in ${monthLabel}`}
         >
           {counts.month}
         </span>
       )}
-      <span className={`${badge} bg-slate-700`} title={`Duties in ${new Date().getFullYear()}`}>
+      {/* Same look as the count chips in the Analytics hover popover */}
+      <span className={`${badge} bg-slate-100 text-slate-900`} title={`Duties in ${new Date().getFullYear()}`}>
         {counts.year}
       </span>
     </div>
@@ -1094,7 +1095,8 @@ const App = () => {
                 {users.map((u) => (
                   <tr key={u.id} className="group">
                     <td className="px-6 py-3 whitespace-nowrap whitespace-nowrap bg-slate-50/30 group-hover:bg-slate-50 rounded-l-2xl transition-colors">
-                      <div className="flex items-center gap-2">
+                      {/* Badges pinned to the right edge so they line up across rows */}
+                      <div className="flex items-center justify-between gap-3">
                         <div className="font-bold text-slate-800 text-sm truncate">
                           {u.full_name || u.name}
                         </div>
