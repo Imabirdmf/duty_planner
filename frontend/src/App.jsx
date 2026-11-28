@@ -1105,10 +1105,14 @@ const App = () => {
                 {users.map((u) => (
                   <tr key={u.id} className="group">
                     <td className="px-6 py-3 whitespace-nowrap whitespace-nowrap bg-slate-50/30 group-hover:bg-slate-50 rounded-l-2xl transition-colors">
-                      {/* Badges pinned to the right edge so they line up across rows */}
+                      {/* Badges pinned to the right edge and centered on the whole
+                          row (name + email), like the days-off chips next to them */}
                       <div className="flex items-center justify-between gap-3">
-                        <div className="font-bold text-slate-800 text-sm truncate">
-                          {u.full_name || u.name}
+                        <div className="min-w-0">
+                          <div className="font-bold text-slate-800 text-sm truncate">
+                            {u.full_name || u.name}
+                          </div>
+                          <div className="text-[11px] text-slate-400 truncate mt-0.5">{u.email}</div>
                         </div>
                         <DutyCountBadges
                           counts={countsForUser(u.id)}
@@ -1116,7 +1120,6 @@ const App = () => {
                           analyticsMonths={analyticsMonths}
                         />
                       </div>
-                      <div className="text-[11px] text-slate-400 truncate mt-0.5">{u.email}</div>
                     </td>
                     <td className="px-3 py-3 bg-slate-50/30 group-hover:bg-slate-50 rounded-r-2xl transition-colors overflow-visible">
                       <div className="flex flex-wrap gap-1.5 items-center">
