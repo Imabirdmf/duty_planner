@@ -285,7 +285,9 @@ const monthColor = (yearMonth, analyticsMonths) => {
 const DutyCountBadges = ({ counts, month, analyticsMonths }) => {
   if (!counts) return null;
   const monthLabel = new Date(`${month}-01`).toLocaleDateString("en-US", { month: "long", year: "numeric" });
-  const badge = "min-w-6 h-6 px-2 rounded-lg flex items-center justify-center text-[10px] font-black flex-shrink-0";
+  // min-w-8 fits two digits, tabular-nums gives every digit the same width, so
+  // badges with 0-99 are all the same size and stay aligned across rows.
+  const badge = "min-w-8 h-6 px-1.5 rounded-lg flex items-center justify-center text-[10px] font-black tabular-nums flex-shrink-0";
   return (
     <div className="flex items-center gap-1">
       {counts.month !== null && (
