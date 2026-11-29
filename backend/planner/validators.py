@@ -4,5 +4,5 @@ from rest_framework import serializers
 
 def validate_date_not_past(value):
     if value < timezone.localdate():
-        raise serializers.ValidationError("Нельзя добавить дату из прошлого")
+        raise serializers.ValidationError("Dates in the past can't be added")
     return value

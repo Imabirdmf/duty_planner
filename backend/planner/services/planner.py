@@ -47,15 +47,13 @@ class Planner:
         dt = duty.date.strftime("%Y-%m-%d")
         if count == 0:
             self.messages.setdefault(
-                dt, [f"На дату {dt} никто не назначен, а надо {self.people_for_day}"]
+                dt, [f"{dt}: nobody assigned, {self.people_for_day} needed"]
             )
 
         elif count < self.people_for_day:
             self.messages.setdefault(
                 dt,
-                [
-                    f"На дату {dt} назначено {count} дежурных вместо {self.people_for_day}"
-                ],
+                [f"{dt}: {count} assigned instead of {self.people_for_day}"],
             )
         return self.messages
 

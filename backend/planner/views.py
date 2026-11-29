@@ -25,7 +25,11 @@ from .serializers import (
     StaffDutyStatsSerializer,
     StaffSerializer,
 )
-from .services.assignments import JiraSyncResult, ManageAssignments
+from .services.assignments import (
+    AssignmentConflictError,
+    JiraSyncResult,
+    ManageAssignments,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -148,7 +152,7 @@ class DutyAssignmentViewSet(BaseAssignmentViewSet):
                 return Response(data, status=status.HTTP_200_OK)
         except Exception as e:
             return Response(
-                data={"error": "Не удалось сгенерировать расписание: " + str(e)},
+                data={"error": "Failed to generate the schedule: " + str(e)},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR,
             )
 
@@ -174,9 +178,11 @@ class DutyAssignmentViewSet(BaseAssignmentViewSet):
                 duties = self.assignments.get_duties_by_date(start_date, end_date)
                 serializer = DutyWithAssignmentsSerializer(duties, many=True)
                 return Response({"data": serializer.data}, status=status.HTTP_200_OK)
+        except AssignmentConflictError as e:
+            return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
         except Exception as e:
             return Response(
-                {"error": f"Не удалось переназначить: {str(e)}"},
+                {"error": f"Failed to update the assignment: {str(e)}"},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR,
             )
 

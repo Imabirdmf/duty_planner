@@ -19,6 +19,10 @@ from planner.services.repositories.staff_repository import StaffRepository
 logger = logging.getLogger(__name__)
 
 
+class AssignmentConflictError(Exception):
+    """The requested change would put a person on a day they already have."""
+
+
 class JiraSyncFailure(TypedDict):
     date: str
     user: str
@@ -153,12 +157,24 @@ class ManageAssignments:
     def make_assignment(
         self, duty_date, prev_user_id: int | None, new_user_id: int | None
     ) -> None:
+        if new_user_id and new_user_id != prev_user_id:
+            self._ensure_not_on_duty(duty_date, new_user_id)
         if prev_user_id and new_user_id:
             self.update_assignment(duty_date, prev_user_id, new_user_id)
         elif prev_user_id is None and new_user_id:
             self.create_assignment(duty_date, user_id=new_user_id)
         elif prev_user_id and new_user_id is None:
             self.delete_assignment(duty_date, user_id=prev_user_id)
+
+    def _ensure_not_on_duty(self, duty_date: datetime.date, user_id: int) -> None:
+        duty = self.duty_repo.get_first_element_by_date(duty_date)
+        if duty and self.duty_assignment_repo.user_has_assignment_for_duty_id(
+            user_id, duty.id
+        ):
+            name = self.staff_repo.get_by_id(user_id).full_name
+            raise AssignmentConflictError(
+                f"{name} is already on duty on {duty_date.isoformat()}"
+            )
 
     def get_staff_duties(self, start_date: datetime.date, end_date: datetime.date):
         stats = self.duty_assignment_repo.get_duty_stats(

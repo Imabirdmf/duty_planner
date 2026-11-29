@@ -239,7 +239,7 @@ class TestDaysOffViewSet:
         response = authenticated_client.post("/api/days-off/", data, format="json")
 
         assert response.status_code == status.HTTP_400_BAD_REQUEST
-        assert "Нельзя добавить дату из прошлого" in str(response.data)
+        assert "Dates in the past can't be added" in str(response.data)
 
     def test_create_duplicate_day_off(self, authenticated_client, day_off):
         """Test creating duplicate day off"""
@@ -247,7 +247,7 @@ class TestDaysOffViewSet:
         response = authenticated_client.post("/api/days-off/", data, format="json")
 
         assert response.status_code == status.HTTP_400_BAD_REQUEST
-        assert "уже есть выходные" in str(response.data)
+        assert "already has days off" in str(response.data)
 
     def test_delete_day_off_unauthenticated(self, api_client, day_off):
         """Test deleting day off without authentication - should fail"""
@@ -484,6 +484,45 @@ class TestDutyAssignmentViewSet:
         # Check assignment was updated
         duty_assignment.refresh_from_db()
         assert duty_assignment.user.id == new_user.id
+
+    @pytest.mark.parametrize("replace", [True, False], ids=["replace", "add"])
+    def test_assign_person_already_on_duty_returns_400(
+        self, authenticated_client, duty_day, staff_users, date_range, replace
+    ):
+        """Assigning someone who is already on that day is a 400 with a readable
+        message, not a 500 with a raw DB error; nothing changes."""
+        first, second = staff_users[0], staff_users[1]
+        DutyAssignment.objects.create(user=first, duty=duty_day)
+        DutyAssignment.objects.create(user=second, duty=duty_day)
+        Staff.objects.filter(id__in=[first.id, second.id]).update(priority=3)
+        params = {
+            "start_date": date_range["start"].isoformat(),
+            "end_date": date_range["end"].isoformat(),
+        }
+        data = {
+            "user_id_prev": first.id if replace else None,
+            "user_id_new": second.id,
+            "date": duty_day.date.isoformat(),
+        }
+
+        response = authenticated_client.post(
+            "/api/duties/assign/", data, query_params=params, format="json"
+        )
+
+        assert response.status_code == status.HTTP_400_BAD_REQUEST
+        assert response.data == {
+            "error": f"{second.full_name} is already on duty on {duty_day.date.isoformat()}"
+        }
+        assert sorted(
+            DutyAssignment.objects.filter(duty=duty_day).values_list(
+                "user_id", flat=True
+            )
+        ) == sorted([first.id, second.id])
+        assert set(
+            Staff.objects.filter(id__in=[first.id, second.id]).values_list(
+                "priority", flat=True
+            )
+        ) == {3}
 
     def test_remove_assignment_authenticated(
         self, authenticated_client, duty_assignment, date_range
