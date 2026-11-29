@@ -509,7 +509,7 @@ const App = () => {
   const inviteToken = params.get("token");
   const [inviteUrl, setInviteUrl] = useState(null);
   const [inviteCopied, setInviteCopied] = useState(false);
-  const { user, isAuthenticated, isLoading, login, logout, checkAuth } = useAuth();
+  const { user, isAuthenticated, isLoading, login, logout, checkAuth, sessionExpired, clearSessionExpired } = useAuth();
   const [showLogin, setShowLogin] = useState(false);
   // currentMonth — стейт, задаёт какой месяц показывать в расписании
   const [currentMonth, setCurrentMonth] = useState(new Date().toISOString().slice(0, 7));
@@ -896,16 +896,22 @@ const App = () => {
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900 p-4 md:p-8">
       <div className="max-w-7xl mx-auto space-y-6">
-        {/* Error banner */}
-        {error && (
+        {/* Error banner. An expired session wins over the generic error of the
+            action that ran into it ("Failed to delete", ...). */}
+        {(sessionExpired || error) && (
           <div className="sticky top-0 z-[300] bg-red-50 border-b-2 border-red-200 text-red-700 p-4 rounded-2xl shadow-lg flex items-center justify-between gap-4">
             <div className="flex items-center gap-3 flex-1">
               <AlertCircle size={20} className="flex-shrink-0" />
-              <span className="font-bold text-sm">{error}</span>
+              <span className="font-bold text-sm">
+                {sessionExpired ? "Your session has expired. Please sign in again." : error}
+              </span>
             </div>
             <button
               type="button"
-              onClick={() => setError(null)}
+              onClick={() => {
+                clearSessionExpired();
+                setError(null);
+              }}
               className="p-1.5 hover:bg-red-100 rounded-lg transition-colors cursor-pointer"
             >
               <X size={16} />
@@ -1434,10 +1440,12 @@ const App = () => {
               modal
               onLogin={async (email, password) => {
                 await login(email, password);
+                setError(null); // drop errors left over from the expired session
                 setShowLogin(false);
               }}
               onGoogleLogin={async () => {
                 await checkAuth();
+                setError(null);
                 setShowLogin(false);
               }}
             />
