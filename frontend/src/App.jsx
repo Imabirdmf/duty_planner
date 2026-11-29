@@ -31,6 +31,19 @@ const MONTH_COLORS = [
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const toMonthLabel = (m) => MONTH_NAMES[(Number(m) - 1) % 12] ?? String(m);
 const JIRA_SYNC_TIMEOUT_MS = 120000;
+// Every result banner (error, warning, success) is shown for the same time.
+const BANNER_TIMEOUT_MS = 8000;
+
+// Calls clear() BANNER_TIMEOUT_MS after `value` becomes truthy; a new value
+// restarts the timer, so an old timer never hides a newer message early.
+// `clear` must be stable (a state setter wrapped in useCallback).
+function useAutoDismiss(value, clear) {
+  useEffect(() => {
+    if (!value) return;
+    const timer = setTimeout(clear, BANNER_TIMEOUT_MS);
+    return () => clearTimeout(timer);
+  }, [value, clear]);
+}
 
 // ── Login Page ────────────────────────────────────────────────────────────────
 const LoginPage = ({ onLogin, onGoogleLogin, modal = false }) => {
@@ -639,6 +652,20 @@ const App = () => {
     };
   };
 
+  const hasBanner = sessionExpired || error || warnings.length > 0 || jiraSyncMessage || deletedCount !== null;
+  const clearError = useCallback(() => setError(null), []);
+  const clearWarnings = useCallback(() => {
+    setWarnings([]);
+    setHighlightedDates(new Set()); // warning days are highlighted for as long as the banner shows
+  }, []);
+  const clearJiraSyncMessage = useCallback(() => setJiraSyncMessage(null), []);
+  const clearDeletedCount = useCallback(() => setDeletedCount(null), []);
+  useAutoDismiss(error, clearError);
+  useAutoDismiss(sessionExpired, clearSessionExpired);
+  useAutoDismiss(warnings.length > 0 ? warnings : null, clearWarnings);
+  useAutoDismiss(jiraSyncMessage, clearJiraSyncMessage);
+  useAutoDismiss(deletedCount !== null ? String(deletedCount) : null, clearDeletedCount); // "0" is still truthy
+
   const fetchTimetable = useCallback(async () => {
     const { startDate, endDate } = getMonthRange(currentMonth);
     try {
@@ -744,7 +771,6 @@ const App = () => {
       setSelectedDuties(new Set());
       await fetchTimetable();
       setAnalyticsRefresh((prev) => prev + 1);
-      setTimeout(() => setDeletedCount(null), 5000);
     } catch {
       setError("Failed to delete duties");
     }
@@ -771,7 +797,6 @@ const App = () => {
       );
       if (data?.message) {
         setJiraSyncMessage(data.message);
-        setTimeout(() => setJiraSyncMessage(null), 5000);
       }
       const failed = data?.failed || [];
       if (failed.length > 0) {
@@ -833,8 +858,6 @@ const App = () => {
       if (warningMessages.length > 0) {
         setWarnings(warningMessages);
         setHighlightedDates(datesToHighlight);
-        setTimeout(() => setHighlightedDates(new Set()), 5000);
-        setTimeout(() => setWarnings([]), 10000);
       }
     } catch (err) {
       if (err.response?.status === 400) {
@@ -896,88 +919,84 @@ const App = () => {
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900 p-4 md:p-8">
       <div className="max-w-7xl mx-auto space-y-6">
-        {/* Error banner. An expired session wins over the generic error of the
-            action that ran into it ("Failed to delete", ...). */}
-        {(sessionExpired || error) && (
-          <div className="sticky top-0 z-[300] bg-red-50 border-b-2 border-red-200 text-red-700 p-4 rounded-2xl shadow-lg flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3 flex-1">
-              <AlertCircle size={20} className="flex-shrink-0" />
-              <span className="font-bold text-sm">
-                {sessionExpired ? "Your session has expired. Please sign in again." : error}
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={() => {
-                clearSessionExpired();
-                setError(null);
-              }}
-              className="p-1.5 hover:bg-red-100 rounded-lg transition-colors cursor-pointer"
-            >
-              <X size={16} />
-            </button>
-          </div>
-        )}
-
-        {/* Warnings banner */}
-        {warnings.length > 0 && (
-          <div className="sticky top-0 z-[300]">
-            <div className="bg-yellow-50 border-2 border-yellow-200 text-yellow-800 p-4 rounded-2xl shadow-lg">
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex-1">
-                  <div className="flex items-center gap-3 mb-2">
-                    <Info size={20} className="flex-shrink-0" />
-                    <span className="font-bold text-sm">Generation warnings:</span>
-                  </div>
-                  <div className="space-y-1 ml-8">
-                    {warnings.map((w, idx) => (
-                      <div key={idx} className="text-sm">
-                        • {w}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <button
-                  onClick={() => setWarnings([])}
-                  className="p-1.5 hover:bg-yellow-100 rounded-lg transition-colors cursor-pointer"
-                >
-                  <X size={16} />
-                </button>
+        {/* Result banners: one sticky stack, so they stay at the top of the
+            viewport while scrolling and never cover each other. */}
+        {hasBanner && (
+          <div className="sticky top-0 z-[300] space-y-2">
+          {/* Error banner. An expired session wins over the generic error of the
+              action that ran into it ("Failed to delete", ...). */}
+          {(sessionExpired || error) && (
+            <div className="bg-red-50 border-b-2 border-red-200 text-red-700 p-4 rounded-2xl shadow-lg flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3 flex-1">
+                <AlertCircle size={20} className="flex-shrink-0" />
+                <span className="font-bold text-sm">
+                  {sessionExpired ? "Your session has expired. Please sign in again." : error}
+                </span>
               </div>
+              <button
+                type="button"
+                onClick={() => {
+                  clearSessionExpired();
+                  setError(null);
+                }}
+                className="p-1.5 hover:bg-red-100 rounded-lg transition-colors cursor-pointer"
+              >
+                <X size={16} />
+              </button>
             </div>
-          </div>  
-        )}
-        {jiraSyncMessage && (
-          <div className="sticky top-0 z-[300]">
-            <div className="bg-green-50 border-2 border-green-200 text-green-800 p-4 rounded-2xl shadow-lg">
+          )}
+
+          {/* Warnings banner */}
+          {warnings.length > 0 && (
+            <div>
+              <div className="bg-yellow-50 border-2 border-yellow-200 text-yellow-800 p-4 rounded-2xl shadow-lg">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex-1">
+                    <div className="flex items-center gap-3 mb-2">
+                      <Info size={20} className="flex-shrink-0" />
+                      <span className="font-bold text-sm">Generation warnings:</span>
+                    </div>
+                    <div className="space-y-1 ml-8">
+                      {warnings.map((w, idx) => (
+                        <div key={idx} className="text-sm">
+                          • {w}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => setWarnings([])}
+                    className="p-1.5 hover:bg-yellow-100 rounded-lg transition-colors cursor-pointer"
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+              </div>
+            </div>  
+          )}
+          {jiraSyncMessage && (
+            <div className="bg-green-50 border-2 border-green-200 text-green-800 p-4 rounded-2xl shadow-lg flex items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <Check size={20} className="flex-shrink-0" />
                 <span className="font-bold text-sm">{jiraSyncMessage}</span>
               </div>
+              <button onClick={() => setJiraSyncMessage(null)} className="p-1.5 hover:bg-green-100 rounded-lg transition-colors cursor-pointer">
+                <X size={16} />
+              </button>
             </div>
-          </div>
-        )}
+          )}
         
-        {deletedCount !== null && (
-          <div className="sticky top-0 z-[300] bg-emerald-50 border-b-2 border-emerald-200 text-emerald-700 p-4 rounded-2xl shadow-lg flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <Info size={20} className="flex-shrink-0" />
-              <span className="font-bold text-sm">Deleted duty days: {deletedCount}</span>
+          {deletedCount !== null && (
+            <div className="bg-emerald-50 border-b-2 border-emerald-200 text-emerald-700 p-4 rounded-2xl shadow-lg flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <Info size={20} className="flex-shrink-0" />
+                <span className="font-bold text-sm">Deleted duty days: {deletedCount}</span>
+              </div>
+              <button onClick={() => setDeletedCount(null)} className="p-1.5 hover:bg-emerald-100 rounded-lg transition-colors cursor-pointer">
+                <X size={16} />
+              </button>
             </div>
-            <button onClick={() => setDeletedCount(null)} className="p-1.5 hover:bg-emerald-100 rounded-lg transition-colors cursor-pointer">
-              <X size={16} />
-            </button>
-          </div>
-        )}
-        {deletedCount !== null && (
-          <div className="sticky top-0 z-[300] bg-emerald-50 border-b-2 border-emerald-200 text-emerald-700 p-4 rounded-2xl shadow-lg flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <Info size={20} className="flex-shrink-0" />
-              <span className="font-bold text-sm">Deleted duty days: {deletedCount}</span>
-            </div>
-            <button onClick={() => setDeletedCount(null)} className="p-1.5 hover:bg-emerald-100 rounded-lg transition-colors cursor-pointer">
-              <X size={16} />
-            </button>
+          )}
           </div>
         )}
         
