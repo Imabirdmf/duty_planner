@@ -156,7 +156,7 @@ export function DaysOffPicker({ userId, onSuccess, api, onError, existingDates =
           className={[
             "aspect-square flex items-center justify-center text-[11px] font-bold transition-all rounded-lg",
             isExisting
-              ? "bg-slate-100 text-slate-400 cursor-not-allowed"
+              ? "bg-slate-100 text-slate-500 cursor-not-allowed"
               : past
                 ? "text-slate-300 cursor-not-allowed"
                 : isSelected
@@ -186,7 +186,7 @@ export function DaysOffPicker({ userId, onSuccess, api, onError, existingDates =
             ? "bg-blue-600 text-white border-blue-600 shadow-lg"
             : hasSelection
               ? "bg-blue-50 text-blue-600 border-blue-200 hover:border-blue-300"
-              : "border-dashed border-slate-200 text-slate-400 hover:border-blue-300",
+              : "border-dashed border-slate-200 text-slate-500 hover:border-blue-300",
         ].join(" ")}
       >
         <CalendarDays size={14} />
@@ -200,7 +200,7 @@ export function DaysOffPicker({ userId, onSuccess, api, onError, existingDates =
               type="button"
               onClick={() => navigate(-1)}
               aria-label="Previous month"
-              className="p-1 hover:bg-slate-50 rounded-lg text-slate-400 hover:text-blue-600 cursor-pointer transition-colors"
+              className="p-1 hover:bg-slate-50 rounded-lg text-slate-500 hover:text-blue-600 cursor-pointer transition-colors"
             >
               <ChevronLeft size={16} />
             </button>
@@ -211,7 +211,7 @@ export function DaysOffPicker({ userId, onSuccess, api, onError, existingDates =
               type="button"
               onClick={() => navigate(1)}
               aria-label="Next month"
-              className="p-1 hover:bg-slate-50 rounded-lg text-slate-400 hover:text-blue-600 cursor-pointer transition-colors"
+              className="p-1 hover:bg-slate-50 rounded-lg text-slate-500 hover:text-blue-600 cursor-pointer transition-colors"
             >
               <ChevronRight size={16} />
             </button>
@@ -221,7 +221,7 @@ export function DaysOffPicker({ userId, onSuccess, api, onError, existingDates =
           <div className="px-3 pt-1 pb-2">
             <div className="grid grid-cols-7 gap-0.5 mb-1">
               {WEEKDAYS.map((d) => (
-                <div key={d} className="aspect-square flex items-center justify-center text-[10px] font-black text-slate-400">
+                <div key={d} className="aspect-square flex items-center justify-center text-[11px] font-black text-slate-500">
                   {d}
                 </div>
               ))}
@@ -230,7 +230,7 @@ export function DaysOffPicker({ userId, onSuccess, api, onError, existingDates =
           </div>
 
           {/* Legend */}
-          <div className="px-4 pb-2 flex items-center gap-3 text-[10px] font-bold text-slate-400">
+          <div className="px-4 pb-2 flex items-center gap-3 text-[11px] font-bold text-slate-500">
             <span className="flex items-center gap-1">
               <span className="w-2.5 h-2.5 rounded bg-slate-100 border border-slate-200" /> Day off
             </span>
@@ -243,7 +243,7 @@ export function DaysOffPicker({ userId, onSuccess, api, onError, existingDates =
           {/* Footer */}
           <div className="border-t border-slate-100 px-3 py-2.5 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
-              <span className={`text-[11px] font-bold truncate ${hasSelection ? "text-blue-600" : "text-slate-400"}`}>
+              <span className={`text-[11px] font-bold truncate ${hasSelection ? "text-blue-600" : "text-slate-500"}`}>
                 {hasSelection
                   ? `${selected.length} date${selected.length !== 1 ? "s" : ""} selected`
                   : "Click dates to select"}
@@ -252,7 +252,7 @@ export function DaysOffPicker({ userId, onSuccess, api, onError, existingDates =
                 <button
                   type="button"
                   onClick={clear}
-                  className="text-[10px] font-black uppercase text-slate-400 hover:text-red-500 cursor-pointer"
+                  className="text-[11px] font-black uppercase text-slate-500 hover:text-red-500 cursor-pointer"
                 >
                   Clear
                 </button>
@@ -263,7 +263,7 @@ export function DaysOffPicker({ userId, onSuccess, api, onError, existingDates =
               onClick={save}
               disabled={!hasSelection || isSubmitting}
               className={[
-                "flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all flex-shrink-0",
+                "flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-black uppercase tracking-wider transition-all flex-shrink-0",
                 hasSelection && !isSubmitting
                   ? "bg-slate-900 text-white hover:bg-black shadow-sm cursor-pointer"
                   : "bg-slate-100 text-slate-300 cursor-not-allowed",

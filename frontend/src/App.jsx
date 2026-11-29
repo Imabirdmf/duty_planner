@@ -100,7 +100,7 @@ const LoginPage = ({ onLogin, onGoogleLogin, modal = false }) => {
           <h1 className="text-3xl font-black text-slate-800">
             Duty<span className="text-blue-600">Planner</span>
           </h1>
-          <p className="text-sm text-slate-400 font-medium mt-1">Sign in to manage the schedule</p>
+          <p className="text-sm text-slate-500 font-medium mt-1">Sign in to manage the schedule</p>
         </div>
 
         {/* Card */}
@@ -114,7 +114,7 @@ const LoginPage = ({ onLogin, onGoogleLogin, modal = false }) => {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-[10px] font-black text-slate-400 uppercase tracking-wider mb-1.5">
+              <label className="block text-[11px] font-black text-slate-500 uppercase tracking-wider mb-1.5">
                 Email
               </label>
               <input
@@ -124,12 +124,12 @@ const LoginPage = ({ onLogin, onGoogleLogin, modal = false }) => {
                 required
                 autoFocus
                 placeholder="you@example.com"
-                className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] font-black text-slate-400 uppercase tracking-wider mb-1.5">
+              <label className="block text-[11px] font-black text-slate-500 uppercase tracking-wider mb-1.5">
                 Password
               </label>
               <input
@@ -138,7 +138,7 @@ const LoginPage = ({ onLogin, onGoogleLogin, modal = false }) => {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 placeholder="••••••••"
-                className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
               />
             </div>
 
@@ -160,7 +160,7 @@ const LoginPage = ({ onLogin, onGoogleLogin, modal = false }) => {
               <div className="w-full border-t border-slate-100" />
             </div>
             <div className="relative flex justify-center">
-              <span className="px-3 text-[10px] text-slate-400 font-bold uppercase">or</span>
+              <span className="px-3 text-[11px] text-slate-500 font-bold uppercase">or</span>
             </div>
           </div>
 
@@ -229,7 +229,7 @@ const RegisterPage = ({ token, onSuccess }) => {
           <h1 className="text-3xl font-black text-slate-800">
             Duty<span className="text-blue-600">Planner</span>
           </h1>
-          <p className="text-sm text-slate-400 font-medium mt-1">Create your account</p>
+          <p className="text-sm text-slate-500 font-medium mt-1">Create your account</p>
         </div>
         <div className="bg-white rounded-3xl shadow-sm border border-slate-100 p-8">
           {error && (
@@ -240,7 +240,7 @@ const RegisterPage = ({ token, onSuccess }) => {
           )}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-[10px] font-black text-slate-400 uppercase tracking-wider mb-1.5">Email</label>
+              <label className="block text-[11px] font-black text-slate-500 uppercase tracking-wider mb-1.5">Email</label>
               <input
                 type="email"
                 value={email}
@@ -248,29 +248,29 @@ const RegisterPage = ({ token, onSuccess }) => {
                 required
                 autoFocus
                 placeholder="you@example.com"
-                className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
               />
             </div>
             <div>
-              <label className="block text-[10px] font-black text-slate-400 uppercase tracking-wider mb-1.5">Password</label>
+              <label className="block text-[11px] font-black text-slate-500 uppercase tracking-wider mb-1.5">Password</label>
               <input
                 type="password"
                 value={password1}
                 onChange={(e) => setPassword1(e.target.value)}
                 required
                 placeholder="••••••••"
-                className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
               />
             </div>
             <div>
-              <label className="block text-[10px] font-black text-slate-400 uppercase tracking-wider mb-1.5">Repeat Password</label>
+              <label className="block text-[11px] font-black text-slate-500 uppercase tracking-wider mb-1.5">Repeat Password</label>
               <input
                 type="password"
                 value={password2}
                 onChange={(e) => setPassword2(e.target.value)}
                 required
                 placeholder="••••••••"
-                className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
               />
             </div>
             <button
@@ -300,7 +300,7 @@ const DutyCountBadges = ({ counts, month, analyticsMonths }) => {
   const monthLabel = new Date(`${month}-01`).toLocaleDateString("en-US", { month: "long", year: "numeric" });
   // min-w-8 fits two digits, tabular-nums gives every digit the same width, so
   // badges with 0-99 are all the same size and stay aligned across rows.
-  const badge = "min-w-8 h-6 px-1.5 rounded-lg flex items-center justify-center text-[10px] font-black tabular-nums flex-shrink-0";
+  const badge = "min-w-8 h-6 px-1.5 rounded-lg flex items-center justify-center text-[11px] font-black tabular-nums flex-shrink-0";
   return (
     <div className="flex items-center gap-1">
       {counts.month !== null && (
@@ -371,7 +371,7 @@ const DutyAnalyticsTab = ({ rows, months, loading, error, users }) => {
       <div className="overflow-visible px-2 pb-2">
         <table className="w-full text-left border-separate border-spacing-y-0">
           <thead>
-            <tr className="text-[10px] uppercase font-black text-slate-400">
+            <tr className="text-[11px] uppercase font-black text-slate-500">
               <th className="px-6 py-3 w-0 whitespace-nowrap">Employee</th>
               <th className="px-3 py-3 w-full">Duties</th>
             </tr>
@@ -402,17 +402,17 @@ const DutyAnalyticsTab = ({ rows, months, loading, error, users }) => {
       </div>
   );
   if (error) return (
-    <div className="py-20 text-center text-red-500 font-bold text-[10px] uppercase">{error}</div>
+    <div className="py-20 text-center text-red-500 font-bold text-[11px] uppercase">{error}</div>
   );
   if (!rows.length) return (
-    <div className="py-20 text-center text-slate-300 font-bold text-sm">No data</div>
+    <div className="py-20 text-center text-slate-500 font-bold text-sm">No data</div>
   );
 
   return (
     <div className="overflow-visible px-2 pb-2 relative">
       {months.length > 0 && !loading && (
         <div className="absolute top-0 right-16 bg-white">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] font-bold text-slate-600">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-bold text-slate-600">
             {months.map(month => (
               <div key={month} className="flex items-center gap-1.5 whitespace-nowrap">
                 <span
@@ -428,7 +428,7 @@ const DutyAnalyticsTab = ({ rows, months, loading, error, users }) => {
 
       <table className="w-full text-left border-separate border-spacing-y-0">
         <thead>
-          <tr className="text-[10px] uppercase font-black text-slate-400">
+          <tr className="text-[11px] uppercase font-black text-slate-500">
             <th className="px-6 py-3 w-0 whitespace-nowrap">Employee</th>
             <th className="px-3 py-3 w-full">Duties</th>
           </tr>
@@ -442,7 +442,7 @@ const DutyAnalyticsTab = ({ rows, months, loading, error, users }) => {
             >
               <td className="px-6 py-3 whitespace-nowrap bg-slate-50/30 group-hover:bg-slate-50 rounded-l-2xl transition-colors align-middle">
                 <div className="font-bold text-slate-800 text-sm truncate">{row.name}</div>
-                <div className="text-[11px] text-slate-400 truncate mt-0.5">{row.email}</div>
+                <div className="text-[11px] text-slate-500 truncate mt-0.5">{row.email}</div>
               </td>
               <td className="px-3 py-3 bg-slate-50/30 group-hover:bg-slate-50 rounded-r-2xl transition-colors align-middle"
                 onMouseMove={(e) => handleMouseMove(e, row.userId)}
@@ -495,18 +495,18 @@ const DutyAnalyticsTab = ({ rows, months, loading, error, users }) => {
                   className="w-2.5 h-2.5 rounded-full flex-shrink-0"
                   style={{ backgroundColor: MONTH_COLORS[months.indexOf(d.month) % MONTH_COLORS.length] }}
                 />
-                <span className="text-[10px] font-bold text-slate-500 uppercase flex-1">
+                <span className="text-[11px] font-bold text-slate-500 uppercase flex-1">
                   {toMonthLabel(d.month)}
                 </span>
-                <span className="text-slate-900 bg-slate-50 px-2.5 py-1 rounded-lg text-[10px] font-black">
+                <span className="text-slate-900 bg-slate-50 px-2.5 py-1 rounded-lg text-[11px] font-black">
                   {d.duty_count}
                 </span>
               </div>
             ))}
           </div>
           <div className="border-t border-slate-100 pt-2 flex items-center justify-between">
-            <span className="text-[10px] text-slate-400 font-black uppercase tracking-wider">Total</span>
-            <span className="text-slate-900 bg-slate-50 px-2.5 py-1 rounded-lg text-[10px] font-black">
+            <span className="text-[11px] text-slate-500 font-black uppercase tracking-wider">Total</span>
+            <span className="text-slate-900 bg-slate-50 px-2.5 py-1 rounded-lg text-[11px] font-black">
               {hoveredRowData.duties.reduce((sum, d) => sum + d.duty_count, 0)}
             </span>
           </div>
@@ -904,7 +904,7 @@ const App = () => {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center">
-        <div className="text-slate-400 font-bold text-sm animate-pulse">Loading…</div>
+        <div className="text-slate-500 font-bold text-sm animate-pulse">Loading…</div>
       </div>
     );
   }
@@ -1010,11 +1010,11 @@ const App = () => {
           <div className="flex items-center gap-3">
             {isAuthenticated ? (
               <>
-                {user && <span className="text-[11px] font-bold text-slate-400 hidden sm:block">{user.email}</span>}
+                {user && <span className="text-[11px] font-bold text-slate-500 hidden sm:block">{user.email}</span>}
                 <div className="relative" ref={inviteRef}>
                   <button
                     onClick={handleInvite}
-                    className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer border ${
+                    className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-black uppercase tracking-wider transition-all cursor-pointer border ${
                       inviteUrl
                         ? "text-blue-600 bg-blue-50 border-blue-200"
                         : "text-slate-500 hover:text-blue-600 hover:bg-blue-50 border-slate-100"
@@ -1024,7 +1024,7 @@ const App = () => {
                   </button>
                   {inviteUrl && (
                     <div className="absolute right-0 top-full mt-2 z-[200] bg-white border border-slate-200 shadow-2xl rounded-2xl p-4 w-80" onMouseDown={(e) => e.stopPropagation()}>
-                      <div className="text-[10px] font-black text-slate-400 uppercase mb-2">Invite Link (valid 1 hour)</div>
+                      <div className="text-[11px] font-black text-slate-500 uppercase mb-2">Invite Link (valid 1 hour)</div>
                       <div className="flex items-center gap-2">
                         <input
                           readOnly
@@ -1033,7 +1033,7 @@ const App = () => {
                         />
                         <button
                           onClick={() => { navigator.clipboard.writeText(inviteUrl); setInviteCopied(true); setTimeout(() => setInviteCopied(false), 2000); }}
-                          className="flex items-center gap-1 px-2 py-1.5 bg-slate-900 text-white rounded-lg text-[10px] font-black cursor-pointer hover:bg-black transition-all flex-shrink-0"
+                          className="flex items-center gap-1 px-2 py-1.5 bg-slate-900 text-white rounded-lg text-[11px] font-black cursor-pointer hover:bg-black transition-all flex-shrink-0"
                         >
                           <Copy size={11} /> {inviteCopied ? "Copied!" : "Copy"}
                         </button>
@@ -1041,12 +1041,12 @@ const App = () => {
                     </div>
                   )}
                 </div>
-                <button onClick={logout} className="flex items-center gap-1.5 px-3 py-2 text-slate-500 hover:text-red-500 hover:bg-red-50 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer border border-slate-100">
+                <button onClick={logout} className="flex items-center gap-1.5 px-3 py-2 text-slate-500 hover:text-red-500 hover:bg-red-50 rounded-xl text-[11px] font-black uppercase tracking-wider transition-all cursor-pointer border border-slate-100">
                   <LogOut size={13} /> Sign Out
                 </button>
               </>
             ) : (
-              <button onClick={() => setShowLogin(true)} className="flex items-center gap-1.5 px-3 py-2 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer border border-slate-100">
+              <button onClick={() => setShowLogin(true)} className="flex items-center gap-1.5 px-3 py-2 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-xl text-[11px] font-black uppercase tracking-wider transition-all cursor-pointer border border-slate-100">
                 <LogIn size={13} /> Sign In
               </button>
             )}
@@ -1067,10 +1067,10 @@ const App = () => {
                 <button
                   onClick={() => setStaffTab("staff")}
                   className={[
-                    "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer",
+                    "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-black uppercase tracking-wider transition-all cursor-pointer",
                     staffTab === "staff"
                       ? "bg-white text-blue-600 shadow-sm"
-                      : "text-slate-400 hover:text-slate-600",
+                      : "text-slate-500 hover:text-slate-600",
                   ].join(" ")}
                 >
                   <Users size={12} /> Days Off
@@ -1078,10 +1078,10 @@ const App = () => {
                 <button
                   onClick={() => setStaffTab("analytics")}
                   className={[
-                    "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer",
+                    "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-black uppercase tracking-wider transition-all cursor-pointer",
                     staffTab === "analytics"
                       ? "bg-white text-blue-600 shadow-sm"
-                      : "text-slate-400 hover:text-slate-600",
+                      : "text-slate-500 hover:text-slate-600",
                   ].join(" ")}
                 >
                   <Users size={12} /> Analytics
@@ -1093,7 +1093,7 @@ const App = () => {
             <div className="flex items-center gap-1 bg-slate-50 p-1 rounded-xl border border-slate-100 w-fit" style={{ visibility: staffTab !== "staff" ? "hidden" : "visible" }}>
               <button
                 onClick={() => setVacationMonth((m) => shiftMonth(m, -1))}
-                className="p-1.5 hover:bg-white rounded-lg text-slate-400 hover:text-blue-600 transition-all cursor-pointer"
+                className="p-1.5 hover:bg-white rounded-lg text-slate-500 hover:text-blue-600 transition-all cursor-pointer"
               >
                 <ChevronLeft size={16} />
               </button>
@@ -1105,7 +1105,7 @@ const App = () => {
               </div>
               <button
                 onClick={() => setVacationMonth((m) => shiftMonth(m, 1))}
-                className="p-1.5 hover:bg-white rounded-lg text-slate-400 hover:text-blue-600 transition-all cursor-pointer"
+                className="p-1.5 hover:bg-white rounded-lg text-slate-500 hover:text-blue-600 transition-all cursor-pointer"
               >
                 <ChevronRight size={16} />
               </button>
@@ -1120,7 +1120,7 @@ const App = () => {
             <div className="overflow-visible px-2 pb-2">
             <table className="w-full text-left border-separate border-spacing-y-0">
               <thead>
-                <tr className="text-[10px] uppercase font-black text-slate-400">
+                <tr className="text-[11px] uppercase font-black text-slate-500">
                   <th className="px-6 py-3 w-0 whitespace-nowrap">Employee</th>
                   <th className="px-3 py-3 w-full">Days Off for Period</th>
                 </tr>
@@ -1140,7 +1140,7 @@ const App = () => {
                           analyticsMonths={analyticsMonths}
                         />
                       </div>
-                      <div className="text-[11px] text-slate-400 truncate mt-0.5">{u.email}</div>
+                      <div className="text-[11px] text-slate-500 truncate mt-0.5">{u.email}</div>
                     </td>
                     {/* Top-aligned: the first row of chips sits on the name line,
                         level with the counter badges (both rows are h-6 tall) */}
@@ -1151,14 +1151,14 @@ const App = () => {
                           .map((v) => (
                             <div
                               key={v.id}
-                              className="flex items-center gap-1 px-2 py-1 bg-white border border-slate-200 rounded-lg text-[10px] font-bold text-slate-600 shadow-sm"
+                              className="flex items-center gap-1 px-2 py-1 bg-white border border-slate-200 rounded-lg text-[11px] font-bold text-slate-600 shadow-sm"
                             >
                               {new Date(v.date).getDate()}{" "}
                               {new Date(v.date).toLocaleDateString("en-US", { month: "short" })}
                               {isAuthenticated && (
                                 <button
                                   onClick={() => handleDeleteVacation(v.id)}
-                                  className="text-slate-300 hover:text-red-500 cursor-pointer"
+                                  className="text-slate-500 hover:text-red-500 cursor-pointer"
                                 >
                                   <X size={10} />
                                 </button>
@@ -1206,7 +1206,7 @@ const App = () => {
                     const d = new Date(year, month - 2, 1);
                     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
                   })}
-                  className="p-1.5 hover:bg-white rounded-lg text-slate-400 hover:text-blue-600 transition-all cursor-pointer"
+                  className="p-1.5 hover:bg-white rounded-lg text-slate-500 hover:text-blue-600 transition-all cursor-pointer"
                 >
                   <ChevronLeft size={16} />
                 </button>
@@ -1220,7 +1220,7 @@ const App = () => {
                     const d = new Date(year, month, 1);
                     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
                   })}
-                  className="p-1.5 hover:bg-white rounded-lg text-slate-400 hover:text-blue-600 transition-all cursor-pointer"
+                  className="p-1.5 hover:bg-white rounded-lg text-slate-500 hover:text-blue-600 transition-all cursor-pointer"
                 >
                   <ChevronRight size={16} />
                 </button>
@@ -1236,7 +1236,7 @@ const App = () => {
               </h2>
               <div className="flex flex-wrap items-end justify-start gap-6 mb-0.5 pb-5 border-b border-slate-50">
                 <div className="flex flex-col items-center gap-1">
-                  <label className="text-[10px] font-black text-slate-400 uppercase">Period</label>
+                  <label className="text-[11px] font-black text-slate-500 uppercase">Period</label>
                   <ScheduleDatePicker
                     selectedDates={selectedDutyDays}
                     onChange={setSelectedDutyDays}
@@ -1247,16 +1247,16 @@ const App = () => {
 
               {/* People per shift */}
               <div className="flex flex-col items-center gap-1">
-                  <label className="text-[10px] font-black text-slate-400 uppercase">People / Shift</label>
+                  <label className="text-[11px] font-black text-slate-500 uppercase">People / Shift</label>
                   <div className="flex items-center bg-slate-50 border border-slate-100 rounded-2xl px-1 h-[38px]">
-                    <button onClick={() => setShiftSize(Math.max(1, shiftSize - 1))} className="p-2 text-slate-400 hover:text-blue-600 font-black cursor-pointer">−</button>
+                    <button onClick={() => setShiftSize(Math.max(1, shiftSize - 1))} className="p-2 text-slate-500 hover:text-blue-600 font-black cursor-pointer">−</button>
                     <input type="number" value={shiftSize} readOnly className="w-10 bg-transparent border-0 text-center text-xs font-black text-slate-700 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none" />
-                    <button onClick={() => setShiftSize(Math.min(users.length || 99, shiftSize + 1))} className="p-2 text-slate-400 hover:text-blue-600 font-black cursor-pointer">+</button>
+                    <button onClick={() => setShiftSize(Math.min(users.length || 99, shiftSize + 1))} className="p-2 text-slate-500 hover:text-blue-600 font-black cursor-pointer">+</button>
                   </div>
                 </div>
 
                 <div className="flex flex-col items-center gap-1">
-                  <label className="text-[10px] font-black text-slate-400 uppercase opacity-0 select-none">_</label>
+                  <label className="text-[11px] font-black text-slate-500 uppercase opacity-0 select-none">_</label>
                   <button
                     onClick={handleGenerate}
                     disabled={isDistributing || selectedDutyDays.length === 0}
@@ -1267,7 +1267,7 @@ const App = () => {
                 </div>
                               {/* Jira Sync button */}
               <div className="flex flex-col items-center gap-1">
-                <label className="text-[10px] font-black text-slate-400 uppercase opacity-0 select-none">_</label>
+                <label className="text-[11px] font-black text-slate-500 uppercase opacity-0 select-none">_</label>
                 <button
                   onClick={handleSyncJira}
                   disabled={unsyncedDutyIds.length === 0 || isSyncingJira}
@@ -1283,7 +1283,7 @@ const App = () => {
 
           {/* Schedule grid */}
           {displayDates.length === 0 ? (
-            <div className="py-16 text-center text-slate-300 font-bold text-sm">
+            <div className="py-16 text-center text-slate-500 font-bold text-sm">
               {`No duties in ${currentMonthLabel}`}
             </div>
           ) : (
@@ -1291,18 +1291,18 @@ const App = () => {
               {/* Кнопки появляются при наличии выделения */}
               {isAuthenticated && (
                 <div className={`flex items-center justify-end gap-2 my-4 h-[32px] transition-opacity duration-150 ${selectedDuties.size > 0 ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
-                  <span className="text-[10px] font-black text-slate-400 uppercase">
+                  <span className="text-[11px] font-black text-slate-500 uppercase">
                     {selectedDuties.size} selected
                   </span>
                   <button
                     onClick={selectedDuties.size === Object.values(timetable).filter(v => v.dutyId).length ? handleDeselectAll : handleSelectAll}
-                    className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-black text-[10px] uppercase tracking-wider transition-all cursor-pointer"
+                    className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-black text-[11px] uppercase tracking-wider transition-all cursor-pointer"
                   >
                     {selectedDuties.size === Object.values(timetable).filter(v => v.dutyId).length ? "Deselect All" : "Select All"}
                   </button>
                   <button
                     onClick={handleBulkDelete}
-                    className="px-3 py-1.5 bg-red-500 hover:bg-red-600 text-white rounded-xl font-black text-[10px] uppercase tracking-wider transition-all cursor-pointer"
+                    className="px-3 py-1.5 bg-red-500 hover:bg-red-600 text-white rounded-xl font-black text-[11px] uppercase tracking-wider transition-all cursor-pointer"
                   >
                     Delete
                   </button>
@@ -1346,7 +1346,7 @@ const App = () => {
                               )}
                             </div>
                           )}
-                          <span className="text-[10px] font-black text-blue-600 uppercase">
+                          <span className="text-[11px] font-black text-blue-600 uppercase">
                             {new Date(date).toLocaleDateString("en-US", { weekday: "short" })}
                           </span>
                         </div>
@@ -1367,7 +1367,7 @@ const App = () => {
                                 onClick={() =>
                                   setActiveAddUserPopover(activeAddUserPopover === date ? null : date)
                                 }
-                                className={`p-1.5 rounded-lg cursor-pointer ${activeAddUserPopover === date ? "bg-blue-600 text-white" : "text-slate-400 hover:bg-slate-50"}`}
+                                className={`p-1.5 rounded-lg cursor-pointer ${activeAddUserPopover === date ? "bg-blue-600 text-white" : "text-slate-500 hover:bg-slate-50"}`}
                               >
                                 <UserPlus size={14} />
                               </button>
@@ -1438,7 +1438,7 @@ const App = () => {
                           </div>
                         ))}
                         {assigned.length === 0 && (
-                          <div className="py-2 text-center text-[9px] text-slate-300 font-bold italic">
+                          <div className="py-2 text-center text-[11px] text-slate-500 font-bold italic">
                             No assignment
                           </div>
                         )}
