@@ -986,9 +986,6 @@ const App = () => {
           <h1 className="text-2xl font-black text-slate-800">
             Duty<span className="text-blue-600">Planner</span>
           </h1>
-          <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest bg-slate-50 px-4 py-2 rounded-full border border-slate-100">
-            Control Panel v2.1
-          </div>
           <div className="flex items-center gap-3">
             {isAuthenticated ? (
               <>
