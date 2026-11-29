@@ -152,7 +152,7 @@ class DutyAssignmentViewSet(BaseAssignmentViewSet):
                 return Response(data, status=status.HTTP_200_OK)
         except Exception as e:
             return Response(
-                data={"error": "Не удалось сгенерировать расписание: " + str(e)},
+                data={"error": "Failed to generate the schedule: " + str(e)},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR,
             )
 
@@ -182,7 +182,7 @@ class DutyAssignmentViewSet(BaseAssignmentViewSet):
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
         except Exception as e:
             return Response(
-                {"error": f"Не удалось переназначить: {str(e)}"},
+                {"error": f"Failed to update the assignment: {str(e)}"},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR,
             )
 

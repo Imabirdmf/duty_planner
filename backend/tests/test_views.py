@@ -239,7 +239,7 @@ class TestDaysOffViewSet:
         response = authenticated_client.post("/api/days-off/", data, format="json")
 
         assert response.status_code == status.HTTP_400_BAD_REQUEST
-        assert "Нельзя добавить дату из прошлого" in str(response.data)
+        assert "Dates in the past can't be added" in str(response.data)
 
     def test_create_duplicate_day_off(self, authenticated_client, day_off):
         """Test creating duplicate day off"""
@@ -247,7 +247,7 @@ class TestDaysOffViewSet:
         response = authenticated_client.post("/api/days-off/", data, format="json")
 
         assert response.status_code == status.HTTP_400_BAD_REQUEST
-        assert "уже есть выходные" in str(response.data)
+        assert "already has days off" in str(response.data)
 
     def test_delete_day_off_unauthenticated(self, api_client, day_off):
         """Test deleting day off without authentication - should fail"""
@@ -511,7 +511,7 @@ class TestDutyAssignmentViewSet:
 
         assert response.status_code == status.HTTP_400_BAD_REQUEST
         assert response.data == {
-            "error": f"{second.full_name} уже дежурит {duty_day.date.isoformat()}"
+            "error": f"{second.full_name} is already on duty on {duty_day.date.isoformat()}"
         }
         assert sorted(
             DutyAssignment.objects.filter(duty=duty_day).values_list(

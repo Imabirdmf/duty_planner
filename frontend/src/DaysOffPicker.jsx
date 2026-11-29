@@ -284,7 +284,7 @@ export function DaysOffPicker({ userId, onSuccess, api, onError, existingDates =
       onSuccess?.();
     } catch (err) {
       const data = err.response?.data;
-      let message = "Не удалось сохранить";
+      let message = "Could not save days off";
       if (data?.non_field_errors?.length) {
         message = data.non_field_errors[0];
       } else if (data?.dates) {

@@ -160,7 +160,7 @@ class TestPlanner:
 
         date_str = duty_day.date.strftime("%Y-%m-%d")
         assert date_str in messages
-        assert "никто не назначен" in messages[date_str][0]
+        assert "nobody assigned" in messages[date_str][0]
 
     def test_save_messages_insufficient_assignments(self, duty_day):
         """Test save_messages when fewer people assigned than needed"""
@@ -172,7 +172,7 @@ class TestPlanner:
 
         date_str = duty_day.date.strftime("%Y-%m-%d")
         assert date_str in messages
-        assert "назначено 1" in messages[date_str][0]
+        assert "1 assigned instead of 3" in messages[date_str][0]
 
     def test_create_plan_uses_priority_queue(self, staff_users, date_range):
         """Test that plan uses priority queue (lowest priority assigned first)"""

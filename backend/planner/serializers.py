@@ -33,7 +33,7 @@ class DaysOffSerializer(serializers.ModelSerializer):
             UniqueTogetherValidator(
                 queryset=DaysOff.objects.all(),
                 fields=["user", "date"],
-                message="У этого сотрудника уже есть выходной на указанную дату",
+                message="This person already has a day off on this date",
             )
         ]
 
@@ -50,7 +50,7 @@ class DaysOffBulkSerializer(serializers.Serializer):
         dates = data["dates"]
 
         if len(dates) != len(set(dates)):
-            raise serializers.ValidationError("В запросе есть повторяющиеся даты.")
+            raise serializers.ValidationError("The request contains duplicate dates.")
 
         existing_dates = DaysOff.objects.filter(user=user, date__in=dates).values_list(
             "date", flat=True
@@ -58,7 +58,7 @@ class DaysOffBulkSerializer(serializers.Serializer):
 
         if existing_dates:
             raise serializers.ValidationError(
-                f"У этого сотрудника уже есть выходные на даты: "
+                f"This person already has days off on: "
                 f"{', '.join([date.isoformat() for date in existing_dates])}"
             )
 

@@ -172,7 +172,9 @@ class ManageAssignments:
             user_id, duty.id
         ):
             name = self.staff_repo.get_by_id(user_id).full_name
-            raise AssignmentConflictError(f"{name} уже дежурит {duty_date.isoformat()}")
+            raise AssignmentConflictError(
+                f"{name} is already on duty on {duty_date.isoformat()}"
+            )
 
     def get_staff_duties(self, start_date: datetime.date, end_date: datetime.date):
         stats = self.duty_assignment_repo.get_duty_stats(

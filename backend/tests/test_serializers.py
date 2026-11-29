@@ -39,7 +39,7 @@ class TestValidators:
         with pytest.raises(drf_serializers.ValidationError) as exc_info:
             validate_date_not_past(yesterday)
 
-        assert "Нельзя добавить дату из прошлого" in str(exc_info.value)
+        assert "Dates in the past can't be added" in str(exc_info.value)
 
     def test_validate_date_not_past_invalid_old_date(self, today):
         """Тест валидации старой даты"""
@@ -48,7 +48,7 @@ class TestValidators:
         with pytest.raises(drf_serializers.ValidationError) as exc_info:
             validate_date_not_past(old_date)
 
-        assert "Нельзя добавить дату из прошлого" in str(exc_info.value)
+        assert "Dates in the past can't be added" in str(exc_info.value)
 
 
 @pytest.mark.django_db
@@ -151,7 +151,7 @@ class TestDaysOffSerializer:
 
         assert not serializer.is_valid()
         assert "date" in serializer.errors
-        assert "Нельзя добавить дату из прошлого" in str(serializer.errors["date"])
+        assert "Dates in the past can't be added" in str(serializer.errors["date"])
 
     def test_deserialize_day_off_duplicate(self, day_off):
         """Тест создания дублирующегося выходного"""
@@ -160,7 +160,7 @@ class TestDaysOffSerializer:
 
         assert not serializer.is_valid()
         assert "non_field_errors" in serializer.errors
-        assert "уже есть выходной" in str(serializer.errors)
+        assert "already has a day off" in str(serializer.errors)
 
 
 @pytest.mark.django_db
