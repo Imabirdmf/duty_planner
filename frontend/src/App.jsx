@@ -920,9 +920,11 @@ const App = () => {
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900 p-4 md:p-8">
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Result banners: one sticky stack, so they stay at the top of the
-            viewport while scrolling and never cover each other. */}
+            viewport while scrolling and never cover each other. The blurred
+            backdrop keeps page content from showing through between them;
+            -m-2/p-2 adds it without shifting the layout. */}
         {hasBanner && (
-          <div className="sticky top-0 z-[300] space-y-2">
+          <div className="sticky top-0 z-[300] space-y-2 -m-2 p-2 rounded-3xl bg-slate-50/70 backdrop-blur-md">
           {/* Error banner. An expired session wins over the generic error of the
               action that ran into it ("Failed to delete", ...). */}
           {(sessionExpired || error) && (
