@@ -433,6 +433,45 @@ class TestDutyWithAssignmentsSerializer:
 
 
 @pytest.mark.django_db
+class TestDutyWithAssignmentsJiraFields:
+    """Each person on a day carries their Jira issue key and a browse URL"""
+
+    def test_key_and_url_for_synced_assignment(
+        self, duty_day, staff_users, monkeypatch
+    ):
+        monkeypatch.setenv("JIRA_BASE_URL", "https://example.atlassian.net/")
+        DutyAssignment.objects.create(
+            user=staff_users[0], duty=duty_day, jira_issue_key="REG-7", is_synced=True
+        )
+        DutyAssignment.objects.create(user=staff_users[1], duty=duty_day)
+
+        users = {
+            u["id"]: u for u in DutyWithAssignmentsSerializer(duty_day).data["users"]
+        }
+
+        assert users[staff_users[0].id]["jira_issue_key"] == "REG-7"
+        assert (
+            users[staff_users[0].id]["jira_issue_url"]
+            == "https://example.atlassian.net/browse/REG-7"
+        )
+        assert users[staff_users[1].id]["jira_issue_key"] is None
+        assert users[staff_users[1].id]["jira_issue_url"] is None
+        # the regular staff fields are still there
+        assert users[staff_users[0].id]["full_name"] == staff_users[0].full_name
+
+    def test_no_url_without_jira_base_url(self, duty_day, staff_user, monkeypatch):
+        monkeypatch.delenv("JIRA_BASE_URL", raising=False)
+        DutyAssignment.objects.create(
+            user=staff_user, duty=duty_day, jira_issue_key="REG-7", is_synced=True
+        )
+
+        (user,) = DutyWithAssignmentsSerializer(duty_day).data["users"]
+
+        assert user["jira_issue_key"] == "REG-7"
+        assert user["jira_issue_url"] is None
+
+
+@pytest.mark.django_db
 class TestDutyIdsSerializer:
     """Тесты для DutyIdsSerializer"""
 
