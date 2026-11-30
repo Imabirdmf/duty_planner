@@ -47,6 +47,14 @@ def _response_error(response: requests.Response) -> str:
     )
 
 
+def jira_issue_url(issue_key: str | None) -> str | None:
+    """Browse link for an issue, or None without a key or a configured Jira."""
+    base_url = os.environ.get("JIRA_BASE_URL")
+    if not issue_key or not base_url:
+        return None
+    return f"{base_url.rstrip('/')}/browse/{issue_key}"
+
+
 class JiraService:
     def __init__(self):
         self.base_url = os.environ.get("JIRA_BASE_URL")

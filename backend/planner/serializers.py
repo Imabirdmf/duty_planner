@@ -1,3 +1,4 @@
+from common_app.services.jira import jira_issue_url
 from planner.validators import validate_date_not_past
 from rest_framework import serializers
 from rest_framework.validators import UniqueTogetherValidator
@@ -96,10 +97,16 @@ class DutyWithAssignmentsSerializer(serializers.ModelSerializer):
         model = Duty
         fields = ("id", "date", "users", "is_synced")
 
-    def get_users(self, obj: Duty) -> dict:
-        assignments = obj.dutyassignment_set.all()
-        users = [a.user for a in assignments]
-        return StaffSerializer(users, many=True).data
+    def get_users(self, obj: Duty) -> list[dict]:
+        # Staff fields plus this day's Jira issue for the person (null if none).
+        return [
+            {
+                **StaffSerializer(a.user).data,
+                "jira_issue_key": a.jira_issue_key or None,
+                "jira_issue_url": jira_issue_url(a.jira_issue_key),
+            }
+            for a in obj.dutyassignment_set.all()
+        ]
 
     def get_is_synced(self, obj: Duty) -> bool:
         """True when Jira already matches this day: every assignment has an

@@ -677,7 +677,12 @@ const App = () => {
         const mapped = items.reduce((acc, item) => {
           acc[item.date] = {
             dutyId: item.id,  // ← id дежурства (дня)
-            users: item.users.map((u) => ({ id: u.id, name: u.full_name || u.name })),
+            users: item.users.map((u) => ({
+              id: u.id,
+              name: u.full_name || u.name,
+              jiraKey: u.jira_issue_key, // null until the duty is synced to Jira
+              jiraUrl: u.jira_issue_url,
+            })),
             isSynced: item.is_synced,  // Jira matches this day; nothing to send
             };
           return acc;
@@ -1353,6 +1358,14 @@ const App = () => {
                         {/* Правая часть — дата и кнопки без изменений */}
                         <div className="flex items-center gap-2">
                           {isHighlighted && <AlertCircle size={14} className="text-red-500" />}
+                          {/* Not in Jira yet, or a person changed since the last sync */}
+                          {isAuthenticated && timetable[date]?.users?.length > 0 && !timetable[date]?.isSynced && (
+                            <span
+                              title="Not synced with Jira"
+                              aria-label="Not synced with Jira"
+                              className="w-2 h-2 rounded-full bg-amber-600 flex-shrink-0"
+                            />
+                          )}
                           <span className="text-xs font-black text-slate-700">
                             {new Date(date).getDate()}{" "}
                             {new Date(date).toLocaleDateString("en-US", { month: "short" })}
@@ -1396,7 +1409,24 @@ const App = () => {
                             key={u.id}
                             className="group relative flex items-center justify-between bg-slate-50 p-2.5 rounded-xl text-[11px] font-bold text-slate-600"
                           >
-                            <span className="truncate pr-2">{u.name}</span>
+                            <span className="min-w-0 pr-2 flex flex-col">
+                              <span className="truncate">{u.name}</span>
+                              {u.jiraKey &&
+                                (u.jiraUrl ? (
+                                  <a
+                                    href={u.jiraUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={(e) => e.stopPropagation()} // don't select the card
+                                    title="Open in Jira"
+                                    className="w-fit text-[11px] font-bold text-blue-600 hover:underline"
+                                  >
+                                    {u.jiraKey}
+                                  </a>
+                                ) : (
+                                  <span className="text-[11px] font-bold text-slate-500">{u.jiraKey}</span>
+                                ))}
+                            </span>
                             {isAuthenticated && (
                               <div className="flex gap-1">
                                 <button
